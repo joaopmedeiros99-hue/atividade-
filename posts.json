@@ -1,0 +1,26 @@
+[
+    {
+        "user_id": 1,
+        "nome_usuario": "JOAO PEDRO 181",
+        "conteudo": "gostari de alguem para jardinagem",
+        "data_criacao": "2025-11-17T06:04:23+01:00"
+    },
+    {
+        "user_id": 1,
+        "nome_usuario": "JOAO PEDRO 606",
+        "conteudo": "ola",
+        "data_criacao": "2025-11-17T04:58:30+01:00"
+    },
+    {
+        "user_id": 1,
+        "nome_usuario": "JOAO PEDRO 911",
+        "conteudo": "oi boa tarde",
+        "data_criacao": "2025-11-16T21:53:52+01:00"
+    },
+    {
+        "user_id": 1,
+        "nome_usuario": "JOAO PEDRO 834",
+        "conteudo": "o pedro trabalha muito bem, otimo jardineiro",
+        "data_criacao": "2025-11-16T21:51:01+01:00"
+    }
+]

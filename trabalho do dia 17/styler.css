@@ -1,0 +1,94 @@
+/* Container principal e textos */
+.avaliacoes-e-reputacao {
+    text-align: center;
+    padding: 50px 20px;
+    font-family: Arial, sans-serif; /* Ajuste para a fonte do seu projeto */
+    background-color: #f7f9fc; /* Fundo leve para destacar os cards */
+}
+
+.btn-principal {
+    display: inline-block;
+    background-color: #4285F4; /* Azul */
+    color: white;
+    padding: 12px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s;
+    margin-bottom: 50px;
+}
+
+.btn-principal:hover {
+    background-color: #3367D6;
+}
+
+/* Container dos 4 blocos */
+.blocos-container {
+    display: flex;
+    flex-wrap: wrap; 
+    justify-content: center;
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ESTILO DO BLOCO CLICÁVEL (O CARD) */
+.bloco-clicavel {
+    /* Define o tamanho base para 3 por linha */
+    flex: 1 1 300px; 
+    
+    /* Estilo da caixa */
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    padding: 30px;
+    text-align: center;
+    text-decoration: none; /* ESSENCIAL: remove o sublinhado do link */
+    color: #333; 
+    display: block; /* Garante que o link ocupe toda a área do card */
+    min-height: 180px; 
+    
+    /* Efeito de Transição e Hover */
+    transition: transform 0.3s, box-shadow 0.3s, color 0.3s;
+}
+
+/* EFEITO AO PASSAR O MOUSE */
+.bloco-clicavel:hover {
+    transform: translateY(-5px); /* Elevação sutil */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    color: #4285F4; /* Opcional: muda a cor do texto/ícone */
+}
+        
+.icone {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+/* Ajuste para centralizar o bloco Segurança na linha de baixo */
+.bloco-seguranca-wrapper {
+    /* Ocupa a largura total para forçar a quebra de linha */
+    flex: 1 1 100%; 
+    display: flex;
+    justify-content: center; /* Centraliza o item na nova linha */
+    margin-top: 20px; 
+}
+
+.bloco-seguranca {
+     /* Mantém a largura do card similar aos outros */
+    flex: 0 1 300px; 
+}
+
+/* Media Query para responsividade em telas menores */
+@media (max-width: 1000px) {
+    .bloco-clicavel {
+        flex: 1 1 45%; /* Dois blocos por linha */
+    }
+    .bloco-seguranca-wrapper {
+        flex: 1 1 100%;
+    }
+}
+@media (max-width: 650px) {
+    .bloco-clicavel, .bloco-seguranca {
+        flex: 1 1 100%; /* Um bloco por linha */
+    }
+}

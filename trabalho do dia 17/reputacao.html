@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reputação Detalhada do Usuário</title>
+    <!-- Inclui a biblioteca Chart.js para gráficos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    
+    <!-- Inclui o Tailwind CSS para design e responsividade (opcional se você já usa styler.css) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Configuração de Fonte Global do Tailwind */
+        :root {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Estilos Reutilizados do Cabeçalho */
+        .header-bg {
+            background-color: #4285F4;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            border-bottom: 5px solid #3367D6;
+        }
+
+        .header-bg h1 {
+            margin: 0;
+            font-size: 2.5em;
+            font-weight: 500;
+        }
+
+        .header-bg p {
+            margin: 5px 0 15px 0;
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        /* Estilo para a tabela de feedback */
+        #tabelaFeedback {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+
+        #tabelaFeedback th, #tabelaFeedback td {
+            border: 1px solid #e5e7eb; /* Cor de borda leve (Tailwind gray-200) */
+            padding: 12px;
+            text-align: left;
+        }
+
+        #tabelaFeedback th {
+            background-color: #f3f4f6; /* Cor de fundo (Tailwind gray-100) */
+            font-weight: 600;
+            color: #374151; /* Texto escuro */
+        }
+
+        #tabelaFeedback tr:nth-child(even) {
+            background-color: #f9fafb; /* Linhas alternadas (Tailwind gray-50) */
+        }
+        
+        /* Estilos para o Gráfico */
+        .grafico-container {
+            width: 100%;
+            height: 350px;
+            margin: 20px 0;
+            padding: 20px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Estilos para os badges/rótulos */
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            font-weight: bold;
+            color: white;
+        }
+        .positiva { background-color: #10B981; } /* Verde - Tailwind Green 500 */
+        .negativa { background-color: #EF4444; } /* Vermelho - Tailwind Red 500 */
+        .neutra { background-color: #FBBF24; }   /* Amarelo - Tailwind Amber 400 */
+    </style>
+</head>
+<body class="bg-gray-100">
+    <!-- Cabeçalho (Baseado no seu código) -->
+    <header class="header-bg">
+        <h1>Construa sua Reputação</h1>
+        <p>Acompanhe seu desempenho e credibilidade na comunidade.</p>
+        <a href="index.html" class="btn bg-yellow-400 hover:bg-yellow-500 text-gray-800 font-bold py-2 px-4 rounded shadow-md transition duration-200">Voltar</a>
+    </header>
+
+    <div class="container mx-auto max-w-7xl p-6 md:p-10">
+        
+        <!-- Painel de Métricas (Reutilizado do seu código) -->
+        <h2 class="text-3xl font-semibold text-gray-700 mb-6 border-b pb-2">🌟 Meu Painel de Reputação</h2>
+        
+        <div id="metricas-grid" class="flex flex-wrap gap-5 justify-center">
+            
+            <div class="cartao-metrica bg-white p-6 rounded-xl shadow-lg flex-1 min-w-[200px]">
+                <div id="avaliacao-percentual" class="valor text-5xl text-blue-600">--%</div>
+                <div class="descricao text-sm text-gray-500 mt-1">Avaliações Positivas</div>
+            </div>
+            
+            <div class="cartao-metrica bg-white p-6 rounded-xl shadow-lg flex-1 min-w-[200px]">
+                <div id="trocas-concluidas" class="valor text-5xl text-blue-600">--</div>
+                <div class="descricao text-sm text-gray-500 mt-1">Trocas Concluídas</div>
+            </div>
+            
+            <div class="cartao-metrica bg-white p-6 rounded-xl shadow-lg flex-1 min-w-[200px]">
+                <div id="tempo-membro" class="valor text-3xl text-blue-600">--</div>
+                <div class="descricao text-sm text-gray-500 mt-1">Membro Desde</div>
+            </div>
+            
+            <div class="cartao-metrica bg-white p-6 rounded-xl shadow-lg flex-1 min-w-[200px]">
+                <div id="tempo-resposta" class="valor text-3xl text-blue-600">--</div>
+                <div class="descricao text-sm text-gray-500 mt-1">Tempo Médio de Resposta</div>
+            </div>
+            
+        </div>
+
+        <!-- Seção de Gráficos de Feedback -->
+        <h3 class="text-2xl font-semibold text-gray-700 mt-10 mb-4 border-b pb-2">📊 Distribuição de Avaliações</h3>
+        
+        <div class="flex flex-col md:flex-row gap-8">
+            <!-- Gráfico de Pizza (Total de Avaliações) -->
+            <div class="grafico-container flex-1">
+                <p class="text-lg font-medium mb-2">Total de Avaliações Recebidas</p>
+                <canvas id="graficoPizza"></canvas>
+            </div>
+            
+            <!-- Gráfico de Barras (Avaliações ao longo do tempo) -->
+            <div class="grafico-container flex-1">
+                <p class="text-lg font-medium mb-2">Avaliações por Mês (Últimos 6 meses)</p>
+                <canvas id="graficoBarras"></canvas>
+            </div>
+        </div>
+
+        <!-- Tabela Detalhada de Feedbacks -->
+        <h3 class="text-2xl font-semibold text-gray-700 mt-10 mb-4 border-b pb-2">📋 Histórico Detalhado de Feedbacks</h3>
+        
+        <div class="bg-white p-4 rounded-xl shadow-lg overflow-x-auto">
+            <table id="tabelaFeedback" class="min-w-full">
+                <thead>
+                    <tr>
+                        <th>Tipo</th>
+                        <th>Avaliação</th>
+                        <th>Comentário</th>
+                        <th>De</th>
+                        <th>Data</th>
+                    </tr>
+                </thead>
+                <!-- O conteúdo da tabela será preenchido pelo JavaScript -->
+                <tbody id="corpoTabelaFeedback">
+                    <!-- Linhas de Feedback Vão Aqui -->
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <script>
+        // Dados de Avaliação Simulados
+        const dadosFeedback = [
+            { tipo: 'Positiva', nota: 5, comentario: 'Troca rápida e item conforme o anunciado. Excelente!', de: 'UsuarioAlpha', data: '2025-11-10' },
+            { tipo: 'Positiva', nota: 4, comentario: 'Bom vendedor, respondeu rápido, mas o envio demorou um pouco.', de: 'BetaTester', data: '2025-10-28' },
+            { tipo: 'Negativa', nota: 1, comentario: 'O item chegou com um pequeno defeito que não foi mencionado. Decepcionado.', de: 'ClienteChateado', data: '2025-10-15' },
+            { tipo: 'Positiva', nota: 5, comentario: 'Perfeita comunicação e embalagem muito segura.', de: 'GamerPro', data: '2025-09-01' },
+            { tipo: 'Neutra', nota: 3, comentario: 'Tudo OK, mas a negociação foi um pouco arrastada.', de: 'CompradorRacional', data: '2025-08-05' },
+            { tipo: 'Positiva', nota: 5, comentario: 'Recomendo a todos! Super honesto e atencioso.', de: 'Colecionador', data: '2025-07-19' },
+            { tipo: 'Positiva', nota: 5, comentario: 'Tudo OK! Rápido e fácil.', de: 'UsuarioAlpha', data: '2025-07-19' },
+            { tipo: 'Positiva', nota: 4, comentario: 'Bom.', de: 'BetaTester', data: '2025-06-28' },
+        ];
+
+        // =================================================================
+        // FUNÇÕES DE CÁLCULO E INICIALIZAÇÃO
+        // =================================================================
+
+        function calcularMetricas(feedbacks) {
+            const total = feedbacks.length;
+            const positivas = feedbacks.filter(f => f.tipo === 'Positiva').length;
+            const negativas = feedbacks.filter(f => f.tipo === 'Negativa').length;
+            const neutras = total - positivas - negativas;
+
+            const percentualPositivo = total > 0 ? ((positivas / total) * 100).toFixed(1) : 0;
+            
+            return {
+                total,
+                positivas,
+                negativas,
+                neutras,
+                percentualPositivo
+            };
+        }
+        
+        function formatarData(dataString) {
+            const data = new Date(dataString);
+            return data.toLocaleDateString('pt-BR');
+        }
+
+        // =================================================================
+        // RENDERIZAÇÃO DE ELEMENTOS
+        // =================================================================
+
+        function renderizarMetricas(metricas) {
+            document.getElementById('avaliacao-percentual').textContent = `${metricas.percentualPositivo}%`;
+            document.getElementById('trocas-concluidas').textContent = '142'; // Dado fixo para demonstração
+            document.getElementById('tempo-membro').textContent = '1.5 anos'; // Dado fixo para demonstração
+            document.getElementById('tempo-resposta').textContent = '90 min'; // Dado fixo para demonstração
+        }
+
+        function criarBadge(tipo) {
+            let classe = '';
+            switch (tipo) {
+                case 'Positiva': classe = 'positiva'; break;
+                case 'Negativa': classe = 'negativa'; break;
+                case 'Neutra': classe = 'neutra'; break;
+                default: classe = 'neutra';
+            }
+            return `<span class="badge ${classe}">${tipo}</span>`;
+        }
+
+        function popularTabela(feedbacks) {
+            const corpoTabela = document.getElementById('corpoTabelaFeedback');
+            corpoTabela.innerHTML = ''; // Limpa a tabela antes de preencher
+
+            feedbacks.forEach(feedback => {
+                const row = corpoTabela.insertRow();
+                
+                // Tipo (com badge colorido)
+                row.insertCell().innerHTML = criarBadge(feedback.tipo);
+                
+                // Avaliação (Estrelas simuladas ou Nota)
+                row.insertCell().textContent = '⭐'.repeat(feedback.nota);
+                
+                // Comentário
+                row.insertCell().textContent = feedback.comentario;
+                
+                // De quem recebeu
+                row.insertCell().textContent = feedback.de;
+                
+                // Data
+                row.insertCell().textContent = formatarData(feedback.data);
+            });
+        }
+        
+        // =================================================================
+        // RENDERIZAÇÃO DE GRÁFICOS (CHART.JS)
+        // =================================================================
+
+        function renderizarGraficoPizza(metricas) {
+            const ctx = document.getElementById('graficoPizza').getContext('2d');
+            new Chart(ctx, {
+                type: 'pie',
+                data: {
+                    labels: ['Positivas', 'Negativas', 'Neutras'],
+                    datasets: [{
+                        data: [metricas.positivas, metricas.negativas, metricas.neutras],
+                        backgroundColor: ['#10B981', '#EF4444', '#FBBF24'], // Verde, Vermelho, Amarelo
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                        title: {
+                            display: false,
+                        }
+                    }
+                }
+            });
+        }
+        
+        function renderizarGraficoBarras() {
+            const ctx = document.getElementById('graficoBarras').getContext('2d');
+            const dataBarras = {
+                labels: ['Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov'],
+                datasets: [
+                    {
+                        label: 'Avaliações Positivas',
+                        data: [8, 12, 10, 15, 18, 25], // Dados simulados
+                        backgroundColor: '#3B82F6', // Azul - Tailwind Blue 500
+                    },
+                    {
+                        label: 'Avaliações Negativas',
+                        data: [1, 0, 2, 1, 3, 2], // Dados simulados
+                        backgroundColor: '#EF4444', // Vermelho - Tailwind Red 500
+                    }
+                ]
+            };
+            
+            new Chart(ctx, {
+                type: 'bar',
+                data: dataBarras,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+
+        // =================================================================
+        // INICIALIZAÇÃO DA PÁGINA
+        // =================================================================
+
+        window.onload = function() {
+            // 1. Calcula as métricas principais a partir dos dados simulados
+            const metricas = calcularMetricas(dadosFeedback);
+            
+            // 2. Preenche os cartões de métricas
+            renderizarMetricas(metricas);
+            
+            // 3. Preenche a tabela detalhada de feedbacks
+            popularTabela(dadosFeedback);
+            
+            // 4. Desenha o Gráfico de Pizza
+            renderizarGraficoPizza(metricas);
+            
+            // 5. Desenha o Gráfico de Barras (dados simulados)
+            renderizarGraficoBarras();
+        };
+    </script>
+</body>
+</html>

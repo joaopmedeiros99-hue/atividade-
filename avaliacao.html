@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Avaliações</title>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; background-color: #f7f9fc; color: #333; line-height: 1.6; }
+    .container { max-width: 800px; margin: 40px auto; padding: 20px; background-color: #fff; border-radius: 12px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); }
+    header { background-color: #4285F4; color: white; padding: 20px 0; text-align: center; border-bottom: 5px solid #3367D6; }
+    header h1 { margin: 0; font-size: 2.5em; }
+    header p { margin: 5px 0 15px 0; font-size: 1.1em; opacity: 0.9; }
+    .btn { display: inline-block; background-color: #FFC107; color: #333; padding: 8px 18px; border-radius: 6px; text-decoration: none; font-weight: bold; transition: background-color 0.3s, transform 0.1s; }
+    .btn:hover { background-color: #FFD700; transform: translateY(-1px); }
+    .perfil-container { display: flex; justify-content: space-between; margin-bottom: 20px; flex-wrap: wrap; gap: 15px; }
+    .perfil-card { width: 30%; background: #fff; border-radius: 10px; text-align: center; padding: 15px; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.1); transition: transform 0.2s; }
+    .perfil-card:hover { transform: translateY(-3px); }
+    .perfil-card img { width: 80px; height: 80px; border-radius: 50%; margin-bottom: 10px; }
+    .btn-perfil { margin-top: 10px; background-color: #4285F4; color: white; padding: 8px 12px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; }
+    .btn-perfil:hover { background-color: #3367D6; }
+    #form-avaliacao { display: flex; flex-direction: column; gap: 15px; padding: 20px 0; border-top: 1px solid #eee; margin-top: 20px; }
+    label { font-weight: bold; color: #555; }
+    input[type="number"], textarea { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 1em; transition: border-color 0.3s, box-shadow 0.3s; }
+    input[type="number"]:focus, textarea:focus { border-color: #4285F4; box-shadow: 0 0 5px rgba(66, 133, 244, 0.5); outline: none; }
+    textarea { min-height: 100px; resize: vertical; }
+    button[type="submit"] { background-color: #4CAF50; color: white; padding: 12px 20px; border: none; border-radius: 6px; cursor: pointer; font-size: 1.1em; font-weight: bold; margin-top: 10px; transition: background-color 0.3s, transform 0.1s; }
+    button[type="submit"]:hover { background-color: #45A049; transform: translateY(-1px); }
+    h3 { color: #4285F4; border-bottom: 2px solid #eee; padding-bottom: 10px; margin-bottom: 20px; }
+    .avaliacao-item { background-color: #fefefe; border: 1px solid #eee; padding: 15px; margin-bottom: 10px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05); }
+    @media (max-width: 600px) { .perfil-card { width: 100%; } }
+
+
+.rating-container {
+        display: flex;
+        flex-direction: row-reverse; /* Inverte a ordem para facilitar o CSS */
+        justify-content: flex-start;
+        align-items: center;
+        gap: 5px;
+        margin: 10px 0;
+    }
+
+    .rating-container input {
+        display: none; /* Esconde os inputs de rádio reais */
+    }
+
+    .rating-container label {
+        color: #b0b0b0; /* Cinza médio para estrelas não selecionadas */
+        font-size: 2.8em; /* Estrelas maiores */
+        cursor: pointer;
+        transition: color 0.3s ease, transform 0.2s;
+        font-weight: normal; 
+        line-height: 1;
+        text-shadow: 0 0 2px rgba(0, 0, 0, 0.1); 
+    }
+    
+    .rating-container label:hover,
+    .rating-container label:hover ~ label {
+        color: #FFC107; /* Amarelo Laranja no hover */
+        transform: scale(1.1);
+    }
+    
+    /* Estrelas selecionadas - Foco principal */
+    .rating-container input:checked ~ label {
+        color: #FFD700; /* Amarelo ouro para as estrelas selecionadas */
+        text-shadow: 0 0 8px rgba(255, 215, 0, 0.7); 
+        transform: scale(1.05); 
+    }
+
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Gerenciar Avaliações</h1>
+    <p>Veja e registre avaliações com segurança.</p>
+    <a href="index.html" class="btn">Voltar</a>
+  </header>
+
+  <div class="container">
+
+    <h3>Selecione um Perfil para Avaliar</h3>
+
+    <div class="perfil-container">
+      <div class="perfil-card" onclick="selecionarPerfil(1, this)">
+        <img src="imagem100.webp" alt="">
+        <h4>Maria Fernandes</h4>
+        <button class="btn-perfil">Avaliar</button>
+      </div>
+
+      <div class="perfil-card" onclick="selecionarPerfil(2, this)">
+        <img src="imagem100.webp" alt="">
+        <h4>João Silva</h4>
+        <button class="btn-perfil">Avaliar</button>
+      </div>
+
+      <div class="perfil-card" onclick="selecionarPerfil(3, this)">
+       <img src="imagem100.webp" alt="">
+        <h4>Ana Costa</h4>
+        <button class="btn-perfil">Avaliar</button>
+      </div>
+    </div>
+
+    <form id="form-avaliacao">
+      <input type="hidden" id="usuario_id" value="0">
+
+      <h2 id="perfilSelecionadoTitulo">Nenhum perfil selecionado</h2>
+
+      <label>Avalie de 1 a 5 estrelas:</label>
+      
+        <!-- NOVO CAMPO DE ESTRELAS -->
+        <div class="rating-container">
+            <input type="radio" id="star5" name="nota_avaliacao" value="5" required />
+            <label for="star5" title="5 estrelas">★</label>
+            
+            <input type="radio" id="star4" name="nota_avaliacao" value="4" />
+            <label for="star4" title="4 estrelas">★</label>
+            
+            <input type="radio" id="star3" name="nota_avaliacao" value="3" />
+            <label for="star3" title="3 estrelas">★</label>
+            
+            <input type="radio" id="star2" name="nota_avaliacao" value="2" />
+            <label for="star2" title="2 estrelas">★</label>
+            
+            <input type="radio" id="star1" name="nota_avaliacao" value="1" />
+            <label for="star1" title="1 estrela">★</label>
+        </div>
+        <!-- FIM DO NOVO CAMPO -->
+
+      <label>Comentário:</label>
+      <textarea id="comentario"></textarea>
+
+      <button type="submit">Enviar Avaliação</button>
+    </form>
+
+    <h3 style="margin-top: 30px;">Últimas Avaliações (Carregadas do MySQL)</h3>
+    <div id="avaliacoes"></div>
+
+  </div>
+
+ <script>
+
+function selecionarPerfil(id, elementoCard) {
+    const nomePerfil = elementoCard.querySelector('h4').textContent;
+    document.getElementById("perfilSelecionadoTitulo").textContent = `Avaliação para: ${nomePerfil}`;
+    document.getElementById("usuario_id").value = id;
+    
+    // Foca na primeira estrela
+    document.getElementById("star5").focus();
+}
+
+async function carregarAvaliacoes() {
+    try {
+        // Mensagem de carregamento
+        document.getElementById("avaliacoes").innerHTML = "<p>Carregando avaliações...</p>";
+
+        const response = await fetch("http://localhost:3000/avaliacoes");
+        if (!response.ok) throw new Error(`Erro: ${response.status}`);
+
+        const avaliacoes = await response.json();
+        const div = document.getElementById("avaliacoes");
+
+        div.innerHTML = "";
+
+        if (avaliacoes.length === 0) {
+            div.innerHTML = "<p>Nenhuma avaliação registrada ainda.</p>";
+            return;
+        }
+
+        avaliacoes.forEach(a => {
+            // Converte nota para estrelas visuais
+            const estrelas = '⭐'.repeat(a.nota) + '☆'.repeat(5 - a.nota); 
+            div.innerHTML += `
+                <div class="avaliacao-item">
+                    <p><strong>ID do Usuário:</strong> ${a.usuario_id}</p>
+                    <p><strong>Nota:</strong> ${estrelas}</p>
+                    <p><strong>Comentário:</strong> ${a.comentario || "Nenhum comentário."}</p>
+                </div>
+            `;
+        });
+    } catch (error) {
+        console.error("Erro na comunicação com o servidor (http://localhost:3000):", error);
+        
+        let displayMessage = "<p style='color:red; font-weight: bold;'>ERRO DE CONEXÃO: Não foi possível carregar as avaliações.</p>";
+        
+        // Mensagem mais clara se for o erro de servidor inativo
+        if (error instanceof TypeError && (error.message.includes("Failed to fetch") || error.message.includes("NetworkError"))) {
+            displayMessage = "<p style='color:red; font-weight: bold;'>ERRO DE CONEXÃO: Não foi possível conectar ao servidor (http://localhost:3000). Certifique-se de que o seu servidor Node.js/MySQL está em execução.</p>";
+        } else if (error.message.startsWith("Erro: ")) {
+             displayMessage = `<p style='color:red; font-weight: bold;'>ERRO HTTP: O servidor respondeu, mas algo correu mal (${error.message}).</p>`;
+        }
+        
+        document.getElementById("avaliacoes").innerHTML = displayMessage;
+    }
+}
+
+document.getElementById("form-avaliacao").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    
+    const usuario_id = document.getElementById("usuario_id").value;
+    // Obtém o elemento de rádio selecionado para a nota
+    const notaElement = document.querySelector('input[name="nota_avaliacao"]:checked');
+
+    if (usuario_id === "0") {
+        // Substituindo alert()
+        console.error("🚨 Por favor, selecione um perfil para avaliar!");
+        document.getElementById("perfilSelecionadoTitulo").textContent = "🚨 Selecione um Perfil, Por Favor!";
+        return;
+    }
+
+    if (!notaElement) {
+        // Adicionando validação para a nota
+        console.error("🚨 Por favor, selecione uma nota de 1 a 5 estrelas!");
+        return;
+    }
+    
+    const dados = {
+        usuario_id,
+        nota: notaElement.value, // Obtém o valor do rádio button
+        comentario: document.getElementById("comentario").value
+    };
+    
+    // Desativar botão durante o envio
+    const btn = e.target.querySelector('button[type="submit"]');
+    btn.textContent = "Enviando...";
+    btn.disabled = true;
+
+    try {
+        const envio = await fetch("http://localhost:3000/avaliar", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(dados)
+        });
+
+        if (envio.ok) {
+            console.log("✅ Avaliação salva no banco com sucesso!");
+            
+            document.getElementById("form-avaliacao").reset();
+            
+            // Deseleciona a estrela após o envio
+            const selectedStar = document.querySelector('input[name="nota_avaliacao"]:checked');
+            if (selectedStar) {
+                selectedStar.checked = false;
+            }
+
+            document.getElementById("usuario_id").value = "0";
+            document.getElementById("perfilSelecionadoTitulo").textContent = "Nenhum perfil selecionado";
+
+            carregarAvaliacoes(); // ATUALIZA automaticamente
+        } else {
+            throw new Error(`Erro: ${envio.statusText}`);
+        }
+    } catch (error) {
+        // Substituindo alert() e adicionando verificação de erro de conexão
+        console.error("Erro ao enviar:", error);
+        let errorMessage = "❌ Erro ao enviar avaliação. Verifique se o servidor está ativo.";
+        
+        if (error instanceof TypeError && (error.message.includes("Failed to fetch") || error.message.includes("NetworkError"))) {
+            errorMessage = "❌ ERRO DE CONEXÃO: O servidor http://localhost:3000 não está a responder.";
+        }
+        console.error(errorMessage);
+    } finally {
+        // Reativar botão
+        btn.textContent = "Enviar Avaliação";
+        btn.disabled = false;
+    }
+});
+
+document.addEventListener("DOMContentLoaded", carregarAvaliacoes);
+
+</script>
+
+
+</body>
+</html>

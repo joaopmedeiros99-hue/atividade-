@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Comunidade</title>
+    <!-- Seus estilos externos -->
+    <link rel="stylesheet" href="styler.css"> 
+    
+    <style>
+        /* Reutiliza o estilo base do cabeçalho */
+        header {
+            background-color: #4285F4;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            border-bottom: 5px solid #3367D6;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            font-weight: 500;
+        }
+
+        header p {
+            margin: 5px 0 15px 0;
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #FFC107;
+            color: #333;
+            padding: 8px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+
+        .btn:hover {
+            background-color: #FFD700;
+            transform: translateY(-1px);
+        }
+
+        /* Container e Conteúdo */
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Feed de posts */
+        .feed-comunidade {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .post-card {
+            background-color: #fefefe;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #eee;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            transition: box-shadow 0.3s;
+        }
+
+        .post-card:hover {
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 1px dashed #eee;
+            padding-bottom: 10px;
+        }
+
+        .avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: #ddd; /* Placeholder para imagem de avatar */
+            margin-right: 15px;
+            border: 2px solid #4285F4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            color: #4285F4;
+            flex-shrink: 0; /* Impede que o avatar encolha */
+        }
+
+        .nome-usuario {
+            font-weight: bold;
+            color: #333;
+            font-size: 1.1em;
+        }
+
+        .data-post {
+            font-size: 0.8em;
+            color: #777;
+        }
+
+        .post-conteudo {
+            margin-bottom: 15px;
+            color: #444;
+            white-space: pre-wrap; /* Mantém quebras de linha e espaços do usuário */
+        }
+
+        .post-acoes a {
+            color: #4285F4;
+            text-decoration: none;
+            margin-right: 15px;
+            font-size: 0.9em;
+            transition: color 0.3s;
+        }
+
+        .post-acoes a:hover {
+            color: #3367D6;
+            text-decoration: underline;
+        }
+
+        /* Área de Novo Post */
+        #form-novo-post {
+            background-color: #f0f4f8;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        #form-novo-post textarea {
+            width: 100%;
+            height: 80px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            resize: vertical;
+            margin-bottom: 10px;
+            box-sizing: border-box;
+        }
+
+        #form-novo-post button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        #form-novo-post button:hover {
+            background-color: #45A049;
+        }
+
+        .loading-message {
+            text-align: center;
+            padding: 20px;
+            color: #888;
+        }
+
+        /* Responsividade */
+        @media (max-width: 600px) {
+            .post-header {
+                flex-direction: row; /* Mantém a linha para dispositivos móveis */
+                align-items: center;
+            }
+            .avatar {
+                margin-bottom: 0;
+            }
+            .container {
+                margin: 20px;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Comunidade</h1>
+        <p>Faça parte de uma comunidade confiável e segura. Compartilhe e interaja!</p>
+        <a href="index.html" class="btn">Voltar</a>
+    </header>
+
+    <div class="container">
+        <h2>📢 Novo Post</h2>
+        <!-- Demos um ID para o formulário e a textarea -->
+        <form id="form-novo-post">
+            <textarea id="post-content" placeholder="O que você está pensando ou quer perguntar à comunidade?" required></textarea>
+            <button type="submit" id="btn-publicar">Publicar</button>
+        </form>
+
+        <h2>Últimas Discussões</h2>
+        <!-- Onde os posts serão carregados dinamicamente -->
+        <div class="feed-comunidade" id="feed-comunidade">
+            <div class="loading-message">Carregando discussões...</div>
+            <!-- Posts de exemplo foram removidos, pois serão carregados pelo JS/PHP -->
+        </div>
+        
+        <p style="text-align: center; margin-top: 30px; color: #777;">Fim das discussões.</p>
+    </div>
+
+    <script>
+        // Função para formatar a data de forma amigável
+        function formatarData(dataString) {
+            const dataPost = new Date(dataString);
+            const agora = new Date();
+            const diffMs = agora - dataPost;
+            
+            const diffMinutos = Math.floor(diffMs / (1000 * 60));
+            const diffHoras = Math.floor(diffMs / (1000 * 60 * 60));
+            const diffDias = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+
+            if (diffMinutos < 1) return "Agora mesmo";
+            if (diffMinutos < 60) return `Postado há ${diffMinutos} minutos`;
+            if (diffHoras < 24) return `Postado há ${diffHoras} horas`;
+            if (diffDias < 7) return `Postado há ${diffDias} dias`;
+            
+            // Retorna data formatada se for mais antigo
+            return dataPost.toLocaleDateString('pt-BR', { day: 'numeric', month: 'short', year: 'numeric' });
+        }
+
+        // Função para criar o HTML de um post
+        function criarPostHTML(post) {
+            // Se o usuário não estiver logado, você pode usar um nome padrão (ou obter o nome do usuário logado do PHP/Session)
+            const nomeUsuario = post.nome_usuario || 'Usuário Anônimo';
+            const avatarLetras = nomeUsuario.substring(0, 2).toUpperCase(); // Ex: 'MA' para Maria
+
+            const postCard = document.createElement('div');
+            postCard.className = 'post-card';
+            postCard.innerHTML = `
+                <div class="post-header">
+                    <div class="avatar">${avatarLetras}</div>
+                    <div>
+                        <div class="nome-usuario">${nomeUsuario}</div>
+                        <div class="data-post">${formatarData(post.data_criacao)}</div>
+                    </div>
+                </div>
+                <div class="post-conteudo">
+                    <p>${post.conteudo}</p>
+                </div>
+                <div class="post-acoes">
+                    <!-- Aqui você pode adicionar lógica para curtir/comentar se quiser mais tarde -->
+                    <a href="#">👍 0 Curtidas</a>
+                    <a href="#">💬 0 Comentários</a>
+                    <a href="#">🔗 Compartilhar</a>
+                </div>
+            `;
+            return postCard;
+        }
+
+        // Função para carregar e exibir os posts
+        function carregarPosts() {
+            const feedContainer = document.getElementById('feed-comunidade');
+            feedContainer.innerHTML = '<div class="loading-message">Carregando discussões...</div>'; // Exibe o indicador de carregamento
+            
+            fetch('carregar_posts.php')
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Erro na requisição PHP: ' + response.statusText);
+                    }
+                    return response.json();
+                })
+                .then(posts => {
+                    feedContainer.innerHTML = ''; // Limpa o carregamento
+                    if (posts.length === 0) {
+                        feedContainer.innerHTML = '<div class="loading-message">Nenhuma discussão encontrada. Seja o primeiro a postar!</div>';
+                        return;
+                    }
+
+                    posts.forEach(post => {
+                        feedContainer.appendChild(criarPostHTML(post));
+                    });
+                })
+                .catch(error => {
+                    console.error('Erro ao carregar os posts:', error);
+                    feedContainer.innerHTML = '<div class="loading-message" style="color: red;">Erro ao conectar com o servidor para carregar posts.</div>';
+                });
+        }
+
+        // Lógica de envio do formulário
+        document.getElementById('form-novo-post').addEventListener('submit', function(event) {
+            event.preventDefault(); // Impede o recarregamento da página
+
+            const textarea = document.getElementById('post-content');
+            const conteudo = textarea.value.trim();
+            const btnPublicar = document.getElementById('btn-publicar');
+
+            if (conteudo === "") {
+                alert("Por favor, escreva algo antes de publicar.");
+                return;
+            }
+
+            btnPublicar.disabled = true;
+            btnPublicar.textContent = "Publicando...";
+
+            // O ID do usuário seria obtido via session/login no PHP, mas por agora, usaremos um ID fixo ou aleatório
+            const userId = 1; // Substitua por uma lógica real de ID de usuário
+
+            fetch('salvar_post.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                // Envia o conteúdo do post e o ID do usuário (mockado)
+                body: `conteudo=${encodeURIComponent(conteudo)}&user_id=${userId}`
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert("Post publicado com sucesso!");
+                    textarea.value = ''; // Limpa a área de texto
+                    carregarPosts(); // Recarrega o feed para mostrar o novo post
+                } else {
+                    alert("Erro ao publicar: " + (data.message || "Erro desconhecido."));
+                }
+            })
+            .catch(error => {
+                console.error('Erro de rede ao publicar:', error);
+                alert("Erro de conexão ao publicar o post.");
+            })
+            .finally(() => {
+                btnPublicar.disabled = false;
+                btnPublicar.textContent = "Publicar";
+            });
+        });
+
+        // Inicia o carregamento dos posts quando a página estiver pronta
+        document.addEventListener('DOMContentLoaded', carregarPosts);
+    </script>
+</body>
+</html>
